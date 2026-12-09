@@ -24,7 +24,7 @@ export async function generateAI(kind:'copy'|'image',instruction:string){
  const controls=Array.from(document.querySelectorAll<HTMLButtonElement>('.step,.hist button,#to2,#to3,#to3b,#download'));
  const disabled=controls.map(b=>b.disabled);controls.forEach(b=>{b.disabled=true;});
  try{
-  const r=await apiFetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,instruction:instruction.slice(0,1000),draft:{team:'우리 학교 배구부',title:'',subtitle:''}})});
+  const r=await apiFetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,instruction:instruction.slice(0,1000),draft:{team:'과학 수업 건강 실천',title:'',subtitle:''}})});
   const data=await r.json();if(!r.ok)throw Error(data.error||'생성하지 못했습니다. 다시 시도해 주세요.');
   if(kind==='image'&&typeof data.image!=='string')throw Error('이미지 응답을 확인하지 못했습니다.');
   if(kind==='copy'&&(typeof data.title!=='string'||typeof data.subtitle!=='string'))throw Error('문구 응답을 확인하지 못했습니다.');
@@ -44,4 +44,4 @@ export async function refreshGallery(data:string|null,title:string,imagePrompt='
  const c=galleryCanvas.current!;c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext('2d')!.drawImage(img,0,0);
  galleryRoot.render(<ShareToGallery key={current} canvas={galleryCanvas} title={title} imagePrompt={imagePrompt} disabled={false}/>);
 }
-export function downloadPoster(data:string){if(!data.startsWith('data:image/png;'))return;const a=document.createElement('a');a.href=data;a.download='spike-volleyball.png';a.click();}
+export function downloadPoster(data:string){if(!data.startsWith('data:image/png;'))return;const a=document.createElement('a');a.href=data;a.download='health-practice-poster.png';a.click();}
